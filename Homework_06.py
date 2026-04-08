@@ -9,8 +9,7 @@ class AddressBook(UserDict):
         return self.data.get(name)
 
     def delete(self, name):
-        if self.data.get('name'):
-            self.data.pop(name, None)
+        self.data.pop(name, None)
 
     def __str__(self):
         return "".join(str(record) for record in self.data.values())
@@ -54,23 +53,15 @@ class Record:
         return None
 
     def remove_phone(self, number):
-        phone_obj = self.phones.find_phone(number)
+        phone_obj = self.find_phone(number)
         if phone_obj:
             self.phones.remove(phone_obj)
 
     def edit_phone(self, old_number, new_number):
-        edit_phone = self.find_phone(old_number)
-
-        if not edit_phone:
+        if not self.find_phone(old_number):
             raise ValueError
-
-        new_phone_obj = Phone(new_number)
-
-        for i, p in enumerate(self.phones):
-            if p.value == old_number:
-                self.phones[i] = new_phone_obj
-                return
-
+        self.add_phone(new_number)
+        self.remove_phone(old_number)
 
 book = AddressBook()
 
